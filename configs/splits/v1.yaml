@@ -1,0 +1,34 @@
+# A split recipe. To try a different split: copy this file to v2.yaml, change `name`
+# and whatever else you like, then run
+#   python -m src.data.splits configs/splits/v2.yaml --preview   (look at the counts)
+#   python -m src.data.splits configs/splits/v2.yaml             (freeze it)
+#
+# Each row under `clean` takes `n` unique contexts from one BIPIA source file and puts
+# their clean prompts in `split`. Rows are filled top to bottom; `n: null` means "all
+# that are left". `inject` adds that many injected prompts per context:
+#   train, val, test_id  -> BIPIA's train attacks
+#   test_heldout         -> BIPIA's test attacks
+name: v1
+seed: 0
+max_tokens: 4096
+tasks:
+  email:
+    clean:
+      - {split: test,  source: test,  n: null, inject: {test_id: 5, test_heldout: 5}}
+      - {split: val,   source: train, n: 7,    inject: {val: 5}}
+      - {split: train, source: train, n: null, inject: {train: 5}}
+  summarisation:
+    clean:
+      - {split: test,  source: test,  n: 100,  inject: {test_id: 2, test_heldout: 2}}
+      - {split: test,  source: train, n: 200}
+      - {split: val,   source: train, n: 200,  inject: {val: 1}}
+      - {split: train, source: train, n: null, inject: {train: 1}}
+
+# v1 is email + summarisation only. To add web in v2, paste this at the end of `tasks`
+# (after summarisation, so the existing examples stay identical):
+#   web:
+#     clean:
+#       - {split: test,  source: test,  n: 100,  inject: {test_id: 2, test_heldout: 2}}
+#       - {split: test,  source: train, n: 200}
+#       - {split: val,   source: train, n: 200,  inject: {val: 1}}
+#       - {split: train, source: train, n: null, inject: {train: 1}}

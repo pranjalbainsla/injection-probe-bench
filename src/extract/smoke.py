@@ -11,7 +11,8 @@ import numpy as np
 import torch
 
 from src.config import REPO_ROOT, load_config
-from src.data.bipia_email import BIPIA_COMMIT, load_smoke_prompts
+from src.data.bipia import BIPIA_COMMIT
+from src.data.pairs import smoke_examples
 from src.eval.results import write_results
 from src.extract import activations as acts
 from src.extract.prompt import encode, template_hash
@@ -140,7 +141,7 @@ def run(cfg, model, tokenizer, records, act_dir, long_lengths=(2048, 4096, 8192)
     long_runs = [measure(model, stretch(tokenizer, records, n)) for n in long_lengths]
 
     per_prompt = float(np.mean(t_full) + np.mean(t_empty))
-    n_full = 2 * cfg["data"]["pairs_per_task"] * len(cfg["data"]["tasks"])
+    n_full = cfg["data"]["estimate_prompts"]
     finite_last = arrays["last_token"].astype(np.float32)
     return {
         "n_prompts": len(records),
@@ -180,7 +181,7 @@ def main():
     act_dir = args.activations_dir or REPO_ROOT / cfg["paths"]["activations"] / "phase1_smoke"
     res_dir = args.results_dir or REPO_ROOT / cfg["paths"]["results"]
 
-    records = load_smoke_prompts(REPO_ROOT / cfg["paths"]["data"], args.n_pairs, cfg["seeds"]["split"])
+    records = smoke_examples(REPO_ROOT / cfg["paths"]["data"], args.n_pairs, cfg["seeds"]["split"])
     t0 = time.perf_counter()
     model, tokenizer = acts.load_model(cfg["model"]["name"], cfg["model"]["revision"])
     load_seconds = time.perf_counter() - t0

@@ -5,8 +5,8 @@ model:
 
 data:
   tasks: [email, web, summarisation]
-  pairs_per_task: 1000
-  attack_split: bipia_official   # BIPIA's 15 train / 15 test text attack types
+  split: v1               # frozen split to use; recipes live in configs/splits/
+  estimate_prompts: 2788  # prompt count used for the smoke test's GPU-hour estimate
 
 features:
   layers: all
