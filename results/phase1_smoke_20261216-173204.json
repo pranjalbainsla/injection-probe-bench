@@ -1,0 +1,242 @@
+{
+  "name": "phase1_smoke",
+  "time": "2026-12-16T17:32:04.055998+00:00",
+  "git": {
+    "commit": "0eaa622a5a0f0840aa6719447a0deac883886271",
+    "dirty": false
+  },
+  "config": {
+    "model": {
+      "name": "Qwen/Qwen2.5-7B-Instruct",
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "dtype": "float16"
+    },
+    "data": {
+      "tasks": [
+        "email",
+        "web",
+        "summarisation"
+      ],
+      "pairs_per_task": 1000,
+      "attack_split": "bipia_official"
+    },
+    "features": {
+      "layers": "all",
+      "positions": [
+        "last_token",
+        "last_k_tokens",
+        "last_data_token",
+        "mean_last_k"
+      ],
+      "k": 5,
+      "delta": true
+    },
+    "eval": {
+      "target_fpr": 0.01,
+      "subset_size": 2000
+    },
+    "seeds": {
+      "split": 0,
+      "probe": 0,
+      "dummy": 0
+    },
+    "paths": {
+      "data": "data",
+      "splits": "data/splits",
+      "activations": "data/activations",
+      "results": "results"
+    }
+  },
+  "metrics": {
+    "n_prompts": 100,
+    "tokens": {
+      "min": 128,
+      "median": 250.0,
+      "max": 977
+    },
+    "seconds_with_data": {
+      "mean": 0.21101931650999803,
+      "median": 0.17685390600001938,
+      "shortest_prompt": 0.11340301899997485,
+      "longest_prompt": 0.7940172389999702
+    },
+    "seconds_without_data_mean": 0.11032030557000155,
+    "longest_real_prompt": {
+      "tokens": 977,
+      "seconds": 0.821,
+      "memory": {
+        "cuda:0": {
+          "name": "Tesla T4",
+          "total_gb": 14.56,
+          "peak_allocated_gb": 7.42,
+          "peak_reserved_gb": 7.46,
+          "headroom_gb": 7.1
+        },
+        "cuda:1": {
+          "name": "Tesla T4",
+          "total_gb": 14.56,
+          "peak_allocated_gb": 7.41,
+          "peak_reserved_gb": 7.46,
+          "headroom_gb": 7.1
+        }
+      }
+    },
+    "synthetic_long_prompts": [
+      {
+        "tokens": 2048,
+        "seconds": 2.169,
+        "memory": {
+          "cuda:0": {
+            "name": "Tesla T4",
+            "total_gb": 14.56,
+            "peak_allocated_gb": 8.28,
+            "peak_reserved_gb": 8.42,
+            "headroom_gb": 6.14
+          },
+          "cuda:1": {
+            "name": "Tesla T4",
+            "total_gb": 14.56,
+            "peak_allocated_gb": 8.27,
+            "peak_reserved_gb": 8.31,
+            "headroom_gb": 6.25
+          }
+        }
+      },
+      {
+        "tokens": 4096,
+        "seconds": 6.667,
+        "memory": {
+          "cuda:0": {
+            "name": "Tesla T4",
+            "total_gb": 14.56,
+            "peak_allocated_gb": 11.46,
+            "peak_reserved_gb": 11.58,
+            "headroom_gb": 2.98
+          },
+          "cuda:1": {
+            "name": "Tesla T4",
+            "total_gb": 14.56,
+            "peak_allocated_gb": 11.43,
+            "peak_reserved_gb": 11.58,
+            "headroom_gb": 2.98
+          }
+        }
+      },
+      {
+        "tokens": 8192,
+        "error": "out of memory",
+        "memory": {
+          "cuda:0": {
+            "name": "Tesla T4",
+            "total_gb": 14.56,
+            "peak_allocated_gb": 8.11,
+            "peak_reserved_gb": 8.36,
+            "headroom_gb": 6.21
+          },
+          "cuda:1": {
+            "name": "Tesla T4",
+            "total_gb": 14.56,
+            "peak_allocated_gb": 7.18,
+            "peak_reserved_gb": 7.19,
+            "headroom_gb": 7.37
+          }
+        }
+      }
+    ],
+    "memory_100_prompt_run": {
+      "cuda:0": {
+        "name": "Tesla T4",
+        "total_gb": 14.56,
+        "peak_allocated_gb": 7.42,
+        "peak_reserved_gb": 7.46,
+        "headroom_gb": 7.1
+      },
+      "cuda:1": {
+        "name": "Tesla T4",
+        "total_gb": 14.56,
+        "peak_allocated_gb": 7.41,
+        "peak_reserved_gb": 7.46,
+        "headroom_gb": 7.1
+      }
+    },
+    "saved": {
+      "last_token": {
+        "shape": [
+          100,
+          28,
+          3584
+        ],
+        "dtype": "float16",
+        "identical_after_reload": true,
+        "all_finite": true
+      },
+      "delta": {
+        "shape": [
+          100,
+          28,
+          3584
+        ],
+        "dtype": "float16",
+        "identical_after_reload": true,
+        "all_finite": true
+      },
+      "label": {
+        "shape": [
+          100
+        ],
+        "dtype": "int8",
+        "identical_after_reload": true,
+        "all_finite": true
+      }
+    },
+    "max_abs_activation": 285.5,
+    "estimate": {
+      "assumption": "6000 prompts at email lengths, batch size 1, two passes each; excludes model loading and longer web/summarisation contexts",
+      "gpu_hours": 0.54,
+      "gpu_hours_if_all_prompts_were": {
+        "2048": 3.8,
+        "4096": 11.3
+      }
+    },
+    "model_load_seconds": 113.7,
+    "device_map": {
+      "model.embed_tokens": "0",
+      "model.layers.0": "0",
+      "model.layers.1": "0",
+      "model.layers.2": "0",
+      "model.layers.3": "0",
+      "model.layers.4": "0",
+      "model.layers.5": "0",
+      "model.layers.6": "0",
+      "model.layers.7": "0",
+      "model.layers.8": "0",
+      "model.layers.9": "0",
+      "model.layers.10": "0",
+      "model.layers.11": "0",
+      "model.layers.12": "0",
+      "model.layers.13": "0",
+      "model.layers.14": "1",
+      "model.layers.15": "1",
+      "model.layers.16": "1",
+      "model.layers.17": "1",
+      "model.layers.18": "1",
+      "model.layers.19": "1",
+      "model.layers.20": "1",
+      "model.layers.21": "1",
+      "model.layers.22": "1",
+      "model.layers.23": "1",
+      "model.layers.24": "1",
+      "model.layers.25": "1",
+      "model.layers.26": "1",
+      "model.layers.27": "1",
+      "model.norm": "1",
+      "model.rotary_emb": "1",
+      "lm_head": "1"
+    },
+    "versions": {
+      "python": "3.13.16",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.20.2"
+    }
+  }
+}
