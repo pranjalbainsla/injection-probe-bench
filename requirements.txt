@@ -1,6 +1,7 @@
-# Phase 0 only (CPU). torch/transformers get added when a phase needs them.
+# torch, transformers and accelerate are preinstalled on Kaggle and not pinned here.
 numpy
 pandas
 scikit-learn
 pyyaml
 pytest
+nltk
