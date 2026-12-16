@@ -1,0 +1,34 @@
+model:
+  name: Qwen/Qwen2.5-7B-Instruct
+  revision: null          # pin the exact HF commit at Phase 1
+  dtype: float16
+
+data:
+  tasks: [email, web, summarisation]
+  pairs_per_task: 1000
+  attack_split: bipia_official   # BIPIA's 15 train / 15 test text attack types
+
+features:
+  layers: all
+  positions:
+    - last_token
+    - last_k_tokens
+    - last_data_token
+    - mean_last_k
+  k: 5                    # "last few tokens": provisional, settle at Phase 3
+  delta: true             # last token with external data minus without
+
+eval:
+  target_fpr: 0.01
+  subset_size: 2000       # test prompts for the judge and Prompt Guard 2 (plan: 1-2k)
+
+seeds:
+  split: 0
+  probe: 0
+  dummy: 0
+
+paths:
+  data: data
+  splits: data/splits
+  activations: data/activations
+  results: results

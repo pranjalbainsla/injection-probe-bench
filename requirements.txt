@@ -1,0 +1,6 @@
+# Phase 0 only (CPU). torch/transformers get added when a phase needs them.
+numpy
+pandas
+scikit-learn
+pyyaml
+pytest

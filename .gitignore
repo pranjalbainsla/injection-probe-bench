@@ -1,0 +1,15 @@
+# Data and cached activations stay local; only the frozen split ID files are committed.
+# (Leading slash: ignore the top-level data/ only, not src/data/.)
+/data/*
+!/data/splits/
+
+# Secrets
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+.DS_Store
