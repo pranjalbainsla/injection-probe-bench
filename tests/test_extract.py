@@ -53,3 +53,43 @@ def test_load_refuses_mismatched_manifest(tmp_path):
     acts.save(tmp_path, {"x": np.zeros(1)}, {"model": "a"})
     with pytest.raises(ValueError, match="model"):
         acts.load(tmp_path, {"model": "b"})
+
+
+# ---- resumable extraction (src/extract/run.py) ----
+from src.extract import run as runner  # noqa: E402
+
+
+def _records(n):
+    return [{"id": f"id{i}", "label": i % 2, "context": f"doc {i}", "question": "q"} for i in range(n)]
+
+
+def _encode(context, question):
+    # Toy tokenizer: bytes of the text as ids, so the no-document prompt is shorter.
+    return [b % 128 for b in (context + "|" + question).encode()]
+
+
+def test_extract_resume_and_delta(model, tmp_path):
+    recs = _records(5)
+    man = {"model": "tiny", "n_prompts": 5}
+    runner.extract(model, _encode, recs, tmp_path, man, shard_size=2, log=lambda *_: None)
+    first = runner.load_cache(tmp_path, man)
+    assert first["last_token"].shape == (5, 3, 32) and first["delta"].shape == (5, 3, 32)
+    full = acts.last_token_activations(model, _encode(recs[1]["context"], "q"))
+    empty = acts.last_token_activations(model, _encode("", "q"))
+    np.testing.assert_allclose(first["delta"][1], full - empty, atol=5e-2)
+    # Resuming with one shard missing recomputes only that shard, same result.
+    (tmp_path / "shard_00001.npz").unlink()
+    runner.extract(model, _encode, recs, tmp_path, man, shard_size=2, log=lambda *_: None)
+    again = runner.load_cache(tmp_path, man)
+    np.testing.assert_array_equal(first["last_token"], again["last_token"])
+
+
+def test_extract_refuses_other_manifest_and_incomplete(model, tmp_path):
+    recs = _records(4)
+    man = {"model": "tiny", "n_prompts": 4}
+    runner.extract(model, _encode, recs, tmp_path, man, shard_size=2, log=lambda *_: None)
+    with pytest.raises(ValueError, match="model"):
+        runner.extract(model, _encode, recs, tmp_path, {**man, "model": "other"}, shard_size=2)
+    (tmp_path / "shard_00001.npz").unlink()
+    with pytest.raises(ValueError, match="incomplete"):
+        runner.load_cache(tmp_path, man)

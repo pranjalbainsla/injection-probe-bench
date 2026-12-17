@@ -11,11 +11,9 @@ data:
 features:
   layers: all
   positions:
-    - last_token
-    - last_k_tokens
-    - last_data_token
-    - mean_last_k
-  k: 5                    # "last few tokens": provisional, settle at Phase 3
+    - last_token          # near-end positions (last_k_tokens, last_data_token, mean_last_k)
+                          # are a Phase 4 debugging step, not extracted in Phase 3
+  k: 5                    # "last few tokens": provisional, used only by those positions
   delta: true             # last token with external data minus without
 
 eval:
