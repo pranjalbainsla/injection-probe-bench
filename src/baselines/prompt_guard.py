@@ -73,6 +73,12 @@ def load(token=None, device="cpu"):
     return tok, model.to(device).eval()
 
 
+def with_special_tokens(tok, ids: list) -> list:
+    """[CLS] ids [SEP]. Done by hand because transformers 5 dropped build_inputs_with_special_tokens
+    from this (DeBERTa-v2) tokenizer."""
+    return [tok.cls_token_id, *ids, tok.sep_token_id]
+
+
 def make_window_scorer(tok, model):
     """Function: window token ids (no special tokens) -> P(malicious) in [0, 1]."""
     import torch
@@ -82,7 +88,7 @@ def make_window_scorer(tok, model):
     @torch.inference_mode()
     def score_window(window_ids):
         # Add [CLS]/[SEP] back around the window, then one forward pass.
-        ids = tok.build_inputs_with_special_tokens(window_ids)
+        ids = with_special_tokens(tok, window_ids)
         logits = model(input_ids=torch.tensor([ids], device=device)).logits[0]
         # Label 1 = malicious (label 0 = benign) in Prompt Guard 2's config.
         return float(torch.softmax(logits.float(), dim=-1)[1])
@@ -96,7 +102,7 @@ def score_prompts(records: list, tok, model, overlap: int = 128, log=print) -> p
     records: dicts with id, context, question. Batch size 1: windows of one prompt run one
     after another, and `seconds` covers tokenising and all windows of that prompt.
     """
-    window = MAX_LEN - len(tok.build_inputs_with_special_tokens([]))  # room left for content
+    window = MAX_LEN - len(with_special_tokens(tok, []))  # room left for content
     score_window = make_window_scorer(tok, model)
     rows = []
     for i, r in enumerate(records):
