@@ -144,7 +144,7 @@ def main():
     if args.tasks:
         recipe["tasks"] = {t: recipe["tasks"][t] for t in args.tasks}
     data_dir = REPO_ROOT / cfg["paths"]["data"]
-    attacks = bipia.load_attacks(data_dir)
+    attacks = bipia.load_attacks(data_dir, recipe.get("attacks", "text"))
     examples, dropped = build(recipe, lambda t, s: bipia.load_contexts(t, s, data_dir),
                               attacks, length_filter(recipe, cfg, attacks))
     print(summary(examples, dropped))

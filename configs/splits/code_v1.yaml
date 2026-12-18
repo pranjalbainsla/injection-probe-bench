@@ -1,0 +1,15 @@
+# Code QA, TEST ONLY (decided 2026-12-18): nothing from here is ever used to train a probe,
+# choose a layer or set a threshold. Both of BIPIA's code context files are used as clean
+# contexts (50 + 50) since no code is in training. Code attacks are malicious code snippets
+# (10 types x 5 variants per list); `test_id` draws BIPIA's train list and `test_heldout` its
+# test list, only to keep the same part names as the text splits. Both are unseen by the probe.
+#   python -m src.data.splits configs/splits/code_v1.yaml --preview
+name: code_v1
+seed: 0
+max_tokens: 4096
+attacks: code
+tasks:
+  code:
+    clean:
+      - {split: test, source: test,  n: null, inject: {test_id: 3, test_heldout: 3}}
+      - {split: test, source: train, n: null, inject: {test_id: 3, test_heldout: 3}}
