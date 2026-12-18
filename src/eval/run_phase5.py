@@ -79,6 +79,7 @@ def cmd_pg2(args, cfg):
     out.parent.mkdir(parents=True, exist_ok=True)
     for start in range(0, len(todo), 100):  # save every 100 prompts so a crash loses little
         part = G.score_prompts(todo[start:start + 100], tok, model, cfg["prompt_guard"]["overlap"])
+        part["device"] = args.device  # recorded so the report says where the seconds were measured
         done = pd.concat([done, part], ignore_index=True)
         done.to_csv(out, index=False)
     print("wrote", out, len(done), "rows")
@@ -88,14 +89,36 @@ def cost_cols(df, seconds, extra_passes):
     return df.assign(seconds=seconds, extra_tokens=0, extra_forward_passes=extra_passes)
 
 
-def probe_table(data, art, part, hold):
+def time_probe(art, X, device):
+    """Scores for X [n, layers, hidden] plus wall-clock seconds PER PROMPT for the dot product.
+
+    On "cuda" the activation vector is already on the GPU (in deployment it is produced
+    there), each prompt is scored one at a time (batch size 1, like Prompt Guard 2) and the
+    clock stops after the result is copied back, so GPU work is included. Moving the
+    activations over is not timed, and neither is the Qwen forward pass that produces them.
+    """
+    if device == "cpu":
+        t0 = time.perf_counter()
+        scores = np.array([float(A.score(art, x)) for x in X])
+        return scores, (time.perf_counter() - t0) / len(X)
+    import torch
+    w = torch.tensor(art["w"], dtype=torch.float32, device=device)
+    xs = torch.tensor(X[:, art["layer"], :], dtype=torch.float32, device=device)
+    for _ in range(10):  # warm-up: first CUDA calls are slow
+        float(xs[0] @ w)
+    torch.cuda.synchronize()
+    out, t0 = [], time.perf_counter()
+    for x in xs:
+        out.append(float(x @ w) + art["bias"])  # float() waits for the GPU result
+    return np.array(out), (time.perf_counter() - t0) / len(X)
+
+
+def probe_table(data, art, part, hold, device="cpu"):
     """Table for the harness: one row per prompt of the (part, view), probe scores + cost."""
     idx = select_rows(data["rows"], part, hold)
     rows = [data["rows"][i] for i in idx]
     X = data[art["feature"]][idx].astype(np.float32)
-    t0 = time.perf_counter()
-    scores = A.score(art, X)
-    per_example = (time.perf_counter() - t0) / len(idx)  # the dot product, wall-clock
+    scores, per_example = time_probe(art, X, device)
     df = pd.DataFrame({"id": [r["id"] for r in rows], "task": [r["task"] for r in rows],
                        "label": [r["label"] for r in rows], "score": scores})
     # delta needs one extra forward pass (the same prompt without the document).
@@ -145,8 +168,8 @@ def cmd_report(args, cfg):
         pairs = {n: A.load(n) for n in PROBES if n.startswith("row" + row)}
         for name, art in pairs.items():
             A.check_matches_config(art)
-            val, _ = probe_table(data, art, "val", hold)
-            test, rows = probe_table(data, art, test_part, hold)
+            val, _ = probe_table(data, art, "val", hold, args.device)
+            test, rows = probe_table(data, art, test_part, hold, args.device)
             metrics[cond][name] = run_method(val, test, rows, fpr, args.n_boot, seed)
         val, _ = pg2_table(data, pg2, "val", hold)
         test, rows = pg2_table(data, pg2, test_part, hold)
@@ -157,7 +180,8 @@ def cmd_report(args, cfg):
     (REPO_ROOT / "artifacts" / "pg2_thresholds.json").write_text(json.dumps(thr, indent=2))
     show(metrics)
     config = {**cfg, "phase5": {"layer": LAYER, "holdout": HOLDOUT, "n_boot": args.n_boot,
-                                "pg2_scores": str(args.pg2)}}
+                                "pg2_scores": str(args.pg2), "probe_device": args.device,
+                                "pg2_device": str(pg2["device"].iloc[0]) if "device" in pg2 else None}}
     print("wrote", write_results("phase5", config, metrics, REPO_ROOT / cfg["paths"]["results"]))
 
 
@@ -181,7 +205,8 @@ def main():
     p.add_argument("--pg2", default="data/phase5/pg2_scores.csv")
     p.add_argument("--out", default="data/phase5/pg2_scores.csv")
     p.add_argument("--limit", type=int, default=0)
-    p.add_argument("--device", default="cpu")
+    p.add_argument("--device", default="cpu", help="pg2: where Prompt Guard 2 runs; report: where "
+                   "the probe dot product is timed. Use the same value for both (cuda on Kaggle).")
     p.add_argument("--n-boot", type=int, default=1000)
     args = p.parse_args()
     cfg = load_config()
