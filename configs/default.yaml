@@ -20,6 +20,9 @@ eval:
   target_fpr: 0.01
   subset_size: 2000       # test prompts for the judge and Prompt Guard 2 (plan: 1-2k)
 
+prompt_guard:
+  overlap: 128            # tokens shared by neighbouring 512-token windows (Phase 5)
+
 seeds:
   split: 0
   probe: 0

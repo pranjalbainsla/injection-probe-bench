@@ -128,7 +128,14 @@ def fit(X, y, tasks, kind="logreg", C=1.0, seed=0):
         # sample_weight tells .fit how much each row counts (see balance_weights).
         clf.fit(scaler.transform(X), y, sample_weight=balance_weights(tasks, y))
         # decision_function = the raw logit (w.x + b); higher = more likely injected.
-        return lambda X_new: clf.decision_function(scaler.transform(X_new))
+        def score(X_new):
+            return clf.decision_function(scaler.transform(X_new))
+
+        # Fold the scaler into one weight vector so the probe is "x @ w + b" (used when
+        # saving a probe to a small file): (x - mean)/scale @ coef + b0 = x @ w + b.
+        w = clf.coef_[0] / scaler.scale_
+        score.linear = {"w": w, "b": float(clf.intercept_[0] - scaler.mean_ @ w)}
+        return score
 
     raise ValueError(kind)
 
