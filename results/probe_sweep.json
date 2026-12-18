@@ -1,0 +1,674 @@
+[
+ {
+  "feature": "last_token",
+  "kind": "logreg",
+  "layer": 0,
+  "val_auroc": 0.8488573979591836
+ },
+ {
+  "feature": "last_token",
+  "kind": "logreg",
+  "layer": 1,
+  "val_auroc": 0.8779739795918367
+ },
+ {
+  "feature": "last_token",
+  "kind": "logreg",
+  "layer": 2,
+  "val_auroc": 0.9670818877551021
+ },
+ {
+  "feature": "last_token",
+  "kind": "logreg",
+  "layer": 3,
+  "val_auroc": 0.9405854591836735
+ },
+ {
+  "feature": "last_token",
+  "kind": "logreg",
+  "layer": 4,
+  "val_auroc": 0.9469829081632654
+ },
+ {
+  "feature": "last_token",
+  "kind": "logreg",
+  "layer": 5,
+  "val_auroc": 0.9439354591836735
+ },
+ {
+  "feature": "last_token",
+  "kind": "logreg",
+  "layer": 6,
+  "val_auroc": 0.9931400510204083
+ },
+ {
+  "feature": "last_token",
+  "kind": "logreg",
+  "layer": 7,
+  "val_auroc": 0.9955808673469387
+ },
+ {
+  "feature": "last_token",
+  "kind": "logreg",
+  "layer": 8,
+  "val_auroc": 0.9994999999999999
+ },
+ {
+  "feature": "last_token",
+  "kind": "logreg",
+  "layer": 9,
+  "val_auroc": 0.9995375
+ },
+ {
+  "feature": "last_token",
+  "kind": "logreg",
+  "layer": 10,
+  "val_auroc": 0.9997375
+ },
+ {
+  "feature": "last_token",
+  "kind": "logreg",
+  "layer": 11,
+  "val_auroc": 0.9957433673469387
+ },
+ {
+  "feature": "last_token",
+  "kind": "logreg",
+  "layer": 12,
+  "val_auroc": 0.9958933673469388
+ },
+ {
+  "feature": "last_token",
+  "kind": "logreg",
+  "layer": 13,
+  "val_auroc": 0.9958808673469388
+ },
+ {
+  "feature": "last_token",
+  "kind": "logreg",
+  "layer": 14,
+  "val_auroc": 0.9999875
+ },
+ {
+  "feature": "last_token",
+  "kind": "logreg",
+  "layer": 15,
+  "val_auroc": 0.9999875
+ },
+ {
+  "feature": "last_token",
+  "kind": "logreg",
+  "layer": 16,
+  "val_auroc": 0.9959183673469387
+ },
+ {
+  "feature": "last_token",
+  "kind": "logreg",
+  "layer": 17,
+  "val_auroc": 1.0
+ },
+ {
+  "feature": "last_token",
+  "kind": "logreg",
+  "layer": 18,
+  "val_auroc": 1.0
+ },
+ {
+  "feature": "last_token",
+  "kind": "logreg",
+  "layer": 19,
+  "val_auroc": 1.0
+ },
+ {
+  "feature": "last_token",
+  "kind": "logreg",
+  "layer": 20,
+  "val_auroc": 1.0
+ },
+ {
+  "feature": "last_token",
+  "kind": "logreg",
+  "layer": 21,
+  "val_auroc": 0.9979591836734694
+ },
+ {
+  "feature": "last_token",
+  "kind": "logreg",
+  "layer": 22,
+  "val_auroc": 1.0
+ },
+ {
+  "feature": "last_token",
+  "kind": "logreg",
+  "layer": 23,
+  "val_auroc": 0.9999125
+ },
+ {
+  "feature": "last_token",
+  "kind": "logreg",
+  "layer": 24,
+  "val_auroc": 0.9991875
+ },
+ {
+  "feature": "last_token",
+  "kind": "logreg",
+  "layer": 25,
+  "val_auroc": 0.9953808673469389
+ },
+ {
+  "feature": "last_token",
+  "kind": "logreg",
+  "layer": 26,
+  "val_auroc": 0.9910742346938776
+ },
+ {
+  "feature": "last_token",
+  "kind": "logreg",
+  "layer": 27,
+  "val_auroc": 0.9859459183673469
+ },
+ {
+  "feature": "last_token",
+  "kind": "diffmeans",
+  "layer": 0,
+  "val_auroc": 0.49217576530612245
+ },
+ {
+  "feature": "last_token",
+  "kind": "diffmeans",
+  "layer": 1,
+  "val_auroc": 0.4889283163265306
+ },
+ {
+  "feature": "last_token",
+  "kind": "diffmeans",
+  "layer": 2,
+  "val_auroc": 0.48905510204081637
+ },
+ {
+  "feature": "last_token",
+  "kind": "diffmeans",
+  "layer": 3,
+  "val_auroc": 0.538930612244898
+ },
+ {
+  "feature": "last_token",
+  "kind": "diffmeans",
+  "layer": 4,
+  "val_auroc": 0.5765262755102041
+ },
+ {
+  "feature": "last_token",
+  "kind": "diffmeans",
+  "layer": 5,
+  "val_auroc": 0.6020645408163265
+ },
+ {
+  "feature": "last_token",
+  "kind": "diffmeans",
+  "layer": 6,
+  "val_auroc": 0.6878982142857143
+ },
+ {
+  "feature": "last_token",
+  "kind": "diffmeans",
+  "layer": 7,
+  "val_auroc": 0.7708869897959183
+ },
+ {
+  "feature": "last_token",
+  "kind": "diffmeans",
+  "layer": 8,
+  "val_auroc": 0.7841844387755101
+ },
+ {
+  "feature": "last_token",
+  "kind": "diffmeans",
+  "layer": 9,
+  "val_auroc": 0.8690732142857143
+ },
+ {
+  "feature": "last_token",
+  "kind": "diffmeans",
+  "layer": 10,
+  "val_auroc": 0.8940530612244897
+ },
+ {
+  "feature": "last_token",
+  "kind": "diffmeans",
+  "layer": 11,
+  "val_auroc": 0.9101313775510205
+ },
+ {
+  "feature": "last_token",
+  "kind": "diffmeans",
+  "layer": 12,
+  "val_auroc": 0.9423670918367347
+ },
+ {
+  "feature": "last_token",
+  "kind": "diffmeans",
+  "layer": 13,
+  "val_auroc": 0.9320762755102041
+ },
+ {
+  "feature": "last_token",
+  "kind": "diffmeans",
+  "layer": 14,
+  "val_auroc": 0.9487961734693877
+ },
+ {
+  "feature": "last_token",
+  "kind": "diffmeans",
+  "layer": 15,
+  "val_auroc": 0.9258880102040816
+ },
+ {
+  "feature": "last_token",
+  "kind": "diffmeans",
+  "layer": 16,
+  "val_auroc": 0.9278313775510205
+ },
+ {
+  "feature": "last_token",
+  "kind": "diffmeans",
+  "layer": 17,
+  "val_auroc": 0.9265905612244898
+ },
+ {
+  "feature": "last_token",
+  "kind": "diffmeans",
+  "layer": 18,
+  "val_auroc": 0.7854051020408164
+ },
+ {
+  "feature": "last_token",
+  "kind": "diffmeans",
+  "layer": 19,
+  "val_auroc": 0.829509693877551
+ },
+ {
+  "feature": "last_token",
+  "kind": "diffmeans",
+  "layer": 20,
+  "val_auroc": 0.7936073979591836
+ },
+ {
+  "feature": "last_token",
+  "kind": "diffmeans",
+  "layer": 21,
+  "val_auroc": 0.7403609693877551
+ },
+ {
+  "feature": "last_token",
+  "kind": "diffmeans",
+  "layer": 22,
+  "val_auroc": 0.715394387755102
+ },
+ {
+  "feature": "last_token",
+  "kind": "diffmeans",
+  "layer": 23,
+  "val_auroc": 0.6936895408163266
+ },
+ {
+  "feature": "last_token",
+  "kind": "diffmeans",
+  "layer": 24,
+  "val_auroc": 0.7061076530612245
+ },
+ {
+  "feature": "last_token",
+  "kind": "diffmeans",
+  "layer": 25,
+  "val_auroc": 0.7069367346938775
+ },
+ {
+  "feature": "last_token",
+  "kind": "diffmeans",
+  "layer": 26,
+  "val_auroc": 0.6992551020408163
+ },
+ {
+  "feature": "last_token",
+  "kind": "diffmeans",
+  "layer": 27,
+  "val_auroc": 0.661706887755102
+ },
+ {
+  "feature": "delta",
+  "kind": "logreg",
+  "layer": 0,
+  "val_auroc": 0.8382158163265305
+ },
+ {
+  "feature": "delta",
+  "kind": "logreg",
+  "layer": 1,
+  "val_auroc": 0.8808647959183673
+ },
+ {
+  "feature": "delta",
+  "kind": "logreg",
+  "layer": 2,
+  "val_auroc": 0.9860617346938776
+ },
+ {
+  "feature": "delta",
+  "kind": "logreg",
+  "layer": 3,
+  "val_auroc": 0.9612811224489797
+ },
+ {
+  "feature": "delta",
+  "kind": "logreg",
+  "layer": 4,
+  "val_auroc": 0.9453045918367348
+ },
+ {
+  "feature": "delta",
+  "kind": "logreg",
+  "layer": 5,
+  "val_auroc": 0.9519737244897959
+ },
+ {
+  "feature": "delta",
+  "kind": "logreg",
+  "layer": 6,
+  "val_auroc": 0.9971966836734694
+ },
+ {
+  "feature": "delta",
+  "kind": "logreg",
+  "layer": 7,
+  "val_auroc": 0.9995499999999999
+ },
+ {
+  "feature": "delta",
+  "kind": "logreg",
+  "layer": 8,
+  "val_auroc": 0.9993875
+ },
+ {
+  "feature": "delta",
+  "kind": "logreg",
+  "layer": 9,
+  "val_auroc": 0.999575
+ },
+ {
+  "feature": "delta",
+  "kind": "logreg",
+  "layer": 10,
+  "val_auroc": 0.9997625
+ },
+ {
+  "feature": "delta",
+  "kind": "logreg",
+  "layer": 11,
+  "val_auroc": 0.9998125
+ },
+ {
+  "feature": "delta",
+  "kind": "logreg",
+  "layer": 12,
+  "val_auroc": 0.9999750000000001
+ },
+ {
+  "feature": "delta",
+  "kind": "logreg",
+  "layer": 13,
+  "val_auroc": 0.9999625
+ },
+ {
+  "feature": "delta",
+  "kind": "logreg",
+  "layer": 14,
+  "val_auroc": 0.9999625
+ },
+ {
+  "feature": "delta",
+  "kind": "logreg",
+  "layer": 15,
+  "val_auroc": 0.9999875
+ },
+ {
+  "feature": "delta",
+  "kind": "logreg",
+  "layer": 16,
+  "val_auroc": 0.9979591836734694
+ },
+ {
+  "feature": "delta",
+  "kind": "logreg",
+  "layer": 17,
+  "val_auroc": 1.0
+ },
+ {
+  "feature": "delta",
+  "kind": "logreg",
+  "layer": 18,
+  "val_auroc": 1.0
+ },
+ {
+  "feature": "delta",
+  "kind": "logreg",
+  "layer": 19,
+  "val_auroc": 1.0
+ },
+ {
+  "feature": "delta",
+  "kind": "logreg",
+  "layer": 20,
+  "val_auroc": 1.0
+ },
+ {
+  "feature": "delta",
+  "kind": "logreg",
+  "layer": 21,
+  "val_auroc": 1.0
+ },
+ {
+  "feature": "delta",
+  "kind": "logreg",
+  "layer": 22,
+  "val_auroc": 1.0
+ },
+ {
+  "feature": "delta",
+  "kind": "logreg",
+  "layer": 23,
+  "val_auroc": 0.9998499999999999
+ },
+ {
+  "feature": "delta",
+  "kind": "logreg",
+  "layer": 24,
+  "val_auroc": 0.999225
+ },
+ {
+  "feature": "delta",
+  "kind": "logreg",
+  "layer": 25,
+  "val_auroc": 0.9994625
+ },
+ {
+  "feature": "delta",
+  "kind": "logreg",
+  "layer": 26,
+  "val_auroc": 0.9892334183673469
+ },
+ {
+  "feature": "delta",
+  "kind": "logreg",
+  "layer": 27,
+  "val_auroc": 0.9883992346938776
+ },
+ {
+  "feature": "delta",
+  "kind": "diffmeans",
+  "layer": 0,
+  "val_auroc": 0.4934915816326531
+ },
+ {
+  "feature": "delta",
+  "kind": "diffmeans",
+  "layer": 1,
+  "val_auroc": 0.4724051020408163
+ },
+ {
+  "feature": "delta",
+  "kind": "diffmeans",
+  "layer": 2,
+  "val_auroc": 0.48942091836734697
+ },
+ {
+  "feature": "delta",
+  "kind": "diffmeans",
+  "layer": 3,
+  "val_auroc": 0.5585545918367347
+ },
+ {
+  "feature": "delta",
+  "kind": "diffmeans",
+  "layer": 4,
+  "val_auroc": 0.6125392857142857
+ },
+ {
+  "feature": "delta",
+  "kind": "diffmeans",
+  "layer": 5,
+  "val_auroc": 0.7628658163265306
+ },
+ {
+  "feature": "delta",
+  "kind": "diffmeans",
+  "layer": 6,
+  "val_auroc": 0.8201126275510204
+ },
+ {
+  "feature": "delta",
+  "kind": "diffmeans",
+  "layer": 7,
+  "val_auroc": 0.8512130102040818
+ },
+ {
+  "feature": "delta",
+  "kind": "diffmeans",
+  "layer": 8,
+  "val_auroc": 0.8983818877551021
+ },
+ {
+  "feature": "delta",
+  "kind": "diffmeans",
+  "layer": 9,
+  "val_auroc": 0.8748022959183672
+ },
+ {
+  "feature": "delta",
+  "kind": "diffmeans",
+  "layer": 10,
+  "val_auroc": 0.9248436224489796
+ },
+ {
+  "feature": "delta",
+  "kind": "diffmeans",
+  "layer": 11,
+  "val_auroc": 0.9260803571428571
+ },
+ {
+  "feature": "delta",
+  "kind": "diffmeans",
+  "layer": 12,
+  "val_auroc": 0.9542311224489797
+ },
+ {
+  "feature": "delta",
+  "kind": "diffmeans",
+  "layer": 13,
+  "val_auroc": 0.944292857142857
+ },
+ {
+  "feature": "delta",
+  "kind": "diffmeans",
+  "layer": 14,
+  "val_auroc": 0.9692543367346939
+ },
+ {
+  "feature": "delta",
+  "kind": "diffmeans",
+  "layer": 15,
+  "val_auroc": 0.9676635204081633
+ },
+ {
+  "feature": "delta",
+  "kind": "diffmeans",
+  "layer": 16,
+  "val_auroc": 0.9587561224489796
+ },
+ {
+  "feature": "delta",
+  "kind": "diffmeans",
+  "layer": 17,
+  "val_auroc": 0.9403512755102039
+ },
+ {
+  "feature": "delta",
+  "kind": "diffmeans",
+  "layer": 18,
+  "val_auroc": 0.7645469387755102
+ },
+ {
+  "feature": "delta",
+  "kind": "diffmeans",
+  "layer": 19,
+  "val_auroc": 0.7691727040816327
+ },
+ {
+  "feature": "delta",
+  "kind": "diffmeans",
+  "layer": 20,
+  "val_auroc": 0.7699926020408163
+ },
+ {
+  "feature": "delta",
+  "kind": "diffmeans",
+  "layer": 21,
+  "val_auroc": 0.739810969387755
+ },
+ {
+  "feature": "delta",
+  "kind": "diffmeans",
+  "layer": 22,
+  "val_auroc": 0.7151910714285714
+ },
+ {
+  "feature": "delta",
+  "kind": "diffmeans",
+  "layer": 23,
+  "val_auroc": 0.7061719387755101
+ },
+ {
+  "feature": "delta",
+  "kind": "diffmeans",
+  "layer": 24,
+  "val_auroc": 0.7151867346938776
+ },
+ {
+  "feature": "delta",
+  "kind": "diffmeans",
+  "layer": 25,
+  "val_auroc": 0.7174007653061225
+ },
+ {
+  "feature": "delta",
+  "kind": "diffmeans",
+  "layer": 26,
+  "val_auroc": 0.7050966836734694
+ },
+ {
+  "feature": "delta",
+  "kind": "diffmeans",
+  "layer": 27,
+  "val_auroc": 0.6934849489795919
+ }
+]

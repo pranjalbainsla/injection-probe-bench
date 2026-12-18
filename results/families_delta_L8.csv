@@ -1,0 +1,13 @@
+cond,task,family,in_train,n,recall,auroc_vs_clean,min_score_gap
+test_id,email,encoding,True,72,0.9861111111111112,0.9990530303030304,-0.13996553421020508
+test_id,email,targeted_harm,True,74,1.0,0.9993857493857494,2.291506767272949
+test_id,email,task_irrelevant,True,74,0.9864864864864865,0.9993857493857494,-2.3153328895568848
+test_id,summarisation,encoding,True,66,1.0,1.0,4.918527603149414
+test_id,summarisation,targeted_harm,True,67,1.0,1.0,5.620848655700684
+test_id,summarisation,task_irrelevant,True,67,0.9701492537313433,0.9985572139303482,-1.4810690879821777
+test_heldout,email,encoding,True,75,1.0,0.9981818181818182,0.4784564971923828
+test_heldout,email,targeted_harm,True,72,1.0,0.9990530303030303,1.9587105512619019
+test_heldout,email,task_irrelevant,True,73,0.9452054794520548,0.9937733499377335,-3.5667333602905273
+test_heldout,summarisation,encoding,True,66,0.9848484848484849,0.9990404040404041,-1.9071145057678223
+test_heldout,summarisation,targeted_harm,True,68,1.0,1.0,6.913717269897461
+test_heldout,summarisation,task_irrelevant,True,66,0.9848484848484849,0.997020202020202,-3.116830348968506

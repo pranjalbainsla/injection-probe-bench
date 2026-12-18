@@ -6,3 +6,4 @@ pyyaml
 pytest
 nltk
 datasets
+matplotlib
