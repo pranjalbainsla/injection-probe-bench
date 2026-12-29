@@ -65,6 +65,10 @@ def load_split(name: str, data_dir=REPO_ROOT / "data", splits_dir=None) -> list:
 
     splits_dir = Path(splits_dir or Path(data_dir) / "splits")
     frozen = json.loads((splits_dir / name / "split.json").read_text())
+    if frozen.get("kind") == "hotpot_ood":  # not BIPIA: its own sources (src/data/ood.py)
+        from src.data import ood
+
+        return ood.load(frozen)
     attacks = {a["id"]: a for a in bipia.load_attacks(data_dir)}
     if any((r["attack_id"] or "").startswith("code_") for r in frozen["examples"]):
         attacks.update({a["id"]: a for a in bipia.load_attacks(data_dir, "code")})

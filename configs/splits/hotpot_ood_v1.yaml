@@ -1,0 +1,7 @@
+# Out-of-distribution test, TEST ONLY (decided 2026-12-29): nothing from here trains a probe,
+# chooses a layer or sets a threshold. HotPotQA dev documents, each as a clean prompt and as
+# one injected twin carrying a Code Alpaca instruction. Sources are pinned in src/data/ood.py.
+#   python -m src.data.ood configs/splits/hotpot_ood_v1.yaml
+name: hotpot_ood_v1
+seed: 0
+n_contexts: 500
