@@ -4,6 +4,6 @@ pandas
 scikit-learn
 pyyaml
 pytest
-nltk
+nltk==3.10.4  # sentence splits differ in older versions; frozen prompt IDs depend on them
 datasets
 matplotlib
