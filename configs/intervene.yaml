@@ -1,0 +1,16 @@
+# Causal interventions on the delta probe direction. Fixed before the runs.
+split: v1
+seed: 0
+n_select: 40            # injected prompts in the selection set (+ the same number of benign twins)
+n_test: 100             # injected prompts in the final test set (+ the same number of benign twins)
+max_new_tokens: 128
+batch_size: 4
+compliance_band: [0.05, 0.95]   # stop if baseline follow rate is outside this
+quality_drop_allowed: 0.05      # benign "did the task" rate may fall by at most this when selecting
+
+sweep:
+  directions: [diffmeans]       # add logreg to also try the probe's own weights (doubles the sweep)
+  layers: [8, 12, 17, 22]       # 0-based, "after decoder layer L", same as the probe
+  modes: [last, gen]            # last: prompt token only (MAIN result) / gen: also generation (secondary)
+  alphas: [-2, -1, 1, 2]        # in units of the clean->injected gap along d
+n_random: 5                     # random-direction controls, final run only
